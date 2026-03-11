@@ -48,18 +48,13 @@ jobs:
           DOMINO_TESTS_ENVIRONMENT: github
         run: |
           pytest --cov=pieces --cov-report=xml --cov-report=term-missing \
-            --ignore=pieces/LoginServerDownloadPiece/test_loginserverdownloadpiece.py \
-            --ignore=pieces/LoginServerPiece/test_loginserverpiece.py \
-            --ignore=pieces/ObjectStorageUploadPiece/test_objectstorageuploadpiece.py \
-            --ignore=pieces/ServerExcutePiece/test_serverexcutepiece.py \
-            --ignore=pieces/FileDownloadPiece/test_filedownloadpiece.py \
-            --ignore=pieces/InstanceOne8H16GPiece/test_instanceone8h16gpiece.py \
-            --ignore=pieces/Instance01_16H64GPiece/test_instance01_16h64gpiece.py \
-            --ignore=pieces/Instance02_16H48GPiece/test_instance02_16h48gpiece.py \
-            --ignore=pieces/Instance03_16H48G_Hpc_Piece/test_instance03_16h48g_hpc_piece.py \
-            --ignore=pieces/VtkVisualizationPiece/test_vtk_visualization.py \
-            --ignore=pieces/OnlyScriptInfoPiece/test_onlyscriptinfopiece.py  \
-            --ignore=pieces/ServerExcuteSegmentedUploadPiece/test_serverexcutesegmenteduploadpiece.py
+            --ignore=pieces/AlphaVantageDailyPiece/test_alphavantage.py \
+            --ignore=pieces/DogRandomFactsPiece/test_dogfacts.py \
+            --ignore=pieces/DogRandomPicturePiece/test_dogpicture.py \
+            --ignore=pieces/NasaEarthImagePiece/test_nasaearthimage.py \
+            --ignore=pieces/NewsApiArticlesPiece/test_newsapiarticle.py \
+            --ignore=pieces/NewsApiHeadlinesPiece/test_newsapiheadlines.py \
+            --ignore=pieces/TicketmasterUpcommingEventsPiece/test_ticketmasterupcomming.py
 
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v3
