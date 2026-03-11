@@ -5,21 +5,21 @@
             "requirements_file": "requirements.txt"
         },
         "pieces": [
+            "DogRandomPicturePiece",
+            "NasaEarthImagePiece",
+            "NewsApiHeadlinesPiece",
             "TicketmasterUpcommingEventsPiece",
             "NewsApiArticlesPiece",
-            "DogRandomFactsPiece",
+            "AlphaVantageDailyPiece",
             "CovidApiContriesPiece",
-            "NewsApiHeadlinesPiece",
-            "NasaEarthImagePiece",
-            "DogRandomPicturePiece",
-            "AlphaVantageDailyPiece"
+            "DogRandomFactsPiece"
         ],
         "secrets": [
-            "TICKETMASTER_API_KEY",
+            "ALPHA_VANTAGE_API_KEY",
             "NASA_API_KEY",
             "NEWSAPI_API_KEY",
-            "ALPHA_VANTAGE_API_KEY"
+            "TICKETMASTER_API_KEY"
         ],
-        "source_image": "ghcr.io/mockingbird1234/data_apis_domino_pieces:group0"
+        "source_image": "ghcr.io/mockingbird1234/data_apis_domino_pieces:development-group0"
     }
 }
