@@ -10,26 +10,29 @@ class OutputSizeTypes(str, Enum):
 class InputModel(BaseModel):
     symbol: str = Field(
         default="AAPL",
-        description="The stock symbol."
+        description="股票代码",
+        json_schema_extra={"title": "股票代码"}
     )
     output_size: OutputSizeTypes = Field(
         default=OutputSizeTypes.compact,
-        description="The size of the output data. Options are `compact` (100 data points) and full (full-length data). Default is `compact`."
+        description="输出数据的大小。选项有 `compact`（100个数据点）和 full（完整长度数据）。默认为 `compact`。",
+        json_schema_extra={"title": "输出数据大小"}
     )
     max_data_points: int = Field(
         default=-1,
-        description="The maximum number of data points to return. Default is -1, which returns all data points."
+        description="返回的最大数据点数。默认为-1，返回所有数据点。",
+        json_schema_extra={"title": "最大数据点数"}
     )
 
 
 class OutputModel(BaseModel):
     data_file_path: str = Field(
         default="",
-        description='Path to the data file.'
+        description='数据文件路径'
     )
 
 
 class SecretsModel(BaseModel):
     ALPHA_VANTAGE_API_KEY: str = Field(
-        description="API key for Alpha Vantage data API."
+        description="Alpha Vantage数据API的密钥"
     )

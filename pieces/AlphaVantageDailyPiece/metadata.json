@@ -1,6 +1,6 @@
 {
     "name": "AlphaVantageDailyPiece",
-    "description": "This Piece uses the AlphaVantage API to get daily stock data.\n- https://www.alphavantage.co/",
+    "description": "使用AlphaVantage API获取每日股票数据\n- https://www.alphavantage.co/",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "AlphaVantage Daily",
+        "node_label": "AlphaVantage每日股票",
         "node_style": {
             "backgroundColor": "#F99696"
         },

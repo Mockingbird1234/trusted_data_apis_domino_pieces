@@ -14,27 +14,28 @@ class LocationTypes(str, Enum):
 class InputModel(BaseModel):
     location: LocationTypes = Field(
         default=LocationTypes.RANDOM,
-        description="Retrieve image centered approximately on this location."
+        description="检索以此位置为中心的图像",
+        json_schema_extra={"title": "位置"}
     )
 
 
 class OutputModel(BaseModel):
     image_url: str = Field(
         default=None,
-        description='URL of the image.'
+        description='图像URL'
     )
     image_base64_string: str = Field(
         default=None,
-        description='Image as base64 encoded string.'
+        description='base64编码的图像字符串'
     )
     image_file_path: str = Field(
         default=None,
-        description='Path to the image file.'
+        description='图像文件路径'
     )
 
 
 class SecretsModel(BaseModel):
     NASA_API_KEY: str = Field(
         default="DEMO_KEY",
-        description="API key for NASA Earth Image API."
+        description="NASA地球图像API的密钥"
     )

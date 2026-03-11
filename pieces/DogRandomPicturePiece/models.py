@@ -4,28 +4,31 @@ from pydantic import BaseModel, Field
 class InputModel(BaseModel):
     return_string: bool = Field(
         default=True,
-        description='Return the image as a base64 encoded string.'
+        description='以base64编码字符串返回图像',
+        json_schema_extra={"title": "返回base64字符串"}
     )
     return_file: bool = Field(
         default=False,
-        description='Return the image file.'
+        description='返回图像文件',
+        json_schema_extra={"title": "返回图像文件"}
     )
     return_url: bool = Field(
         default=False,
-        description='Return the image url.'
+        description='返回图像URL',
+        json_schema_extra={"title": "返回图像URL"}
     )
 
 
 class OutputModel(BaseModel):
     image_base64_string: str = Field(
         default=None,
-        description='Image as base64 encoded string.'
+        description='base64编码的图像字符串'
     )
     image_file_path: str = Field(
         default=None,
-        description='Path to the image file.'
+        description='图像文件路径'
     )
     image_url: str = Field(
         default=None,
-        description='URL to the image.'
+        description='图像URL'
     )

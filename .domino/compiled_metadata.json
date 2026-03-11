@@ -154,7 +154,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/TicketmasterUpcommingEventsPiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/TicketmasterUpcommingEventsPiece"
     },
     "NewsApiArticlesPiece": {
         "name": "NewsApiArticlesPiece",
@@ -366,7 +366,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/NewsApiArticlesPiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/NewsApiArticlesPiece"
     },
     "DogRandomFactsPiece": {
         "name": "DogRandomFactsPiece",
@@ -416,7 +416,7 @@
             "type": "object"
         },
         "secrets_schema": null,
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/DogRandomFactsPiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/DogRandomFactsPiece"
     },
     "CovidApiContriesPiece": {
         "name": "CovidApiContriesPiece",
@@ -508,7 +508,7 @@
             "type": "object"
         },
         "secrets_schema": null,
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/CovidApiContriesPiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/CovidApiContriesPiece"
     },
     "NewsApiHeadlinesPiece": {
         "name": "NewsApiHeadlinesPiece",
@@ -774,7 +774,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/NewsApiHeadlinesPiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/NewsApiHeadlinesPiece"
     },
     "NasaEarthImagePiece": {
         "name": "NasaEarthImagePiece",
@@ -871,7 +871,7 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/NasaEarthImagePiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/NasaEarthImagePiece"
     },
     "DogRandomPicturePiece": {
         "name": "DogRandomPicturePiece",
@@ -952,7 +952,7 @@
             "type": "object"
         },
         "secrets_schema": null,
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/DogRandomPicturePiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/DogRandomPicturePiece"
     },
     "AlphaVantageDailyPiece": {
         "name": "AlphaVantageDailyPiece",
@@ -1047,6 +1047,6 @@
             "title": "SecretsModel",
             "type": "object"
         },
-        "source_url": "https://github.com/Tauffer-Consulting/data_apis_domino_pieces/tree/main/pieces/AlphaVantageDailyPiece"
+        "source_url": "https://github.com/Mockingbird1234/data_apis_domino_pieces/tree/main/pieces/AlphaVantageDailyPiece"
     }
 }

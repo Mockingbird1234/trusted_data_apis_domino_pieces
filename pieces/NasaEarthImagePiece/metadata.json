@@ -1,6 +1,6 @@
 {
     "name": "NasaEarthImagePiece",
-    "description": "This Piece uses the NASA EPIC API to get satellite images of the Earth.\nReferences: \n- https://epic.gsfc.nasa.gov/about/api \n- https://api.nasa.gov/",
+    "description": "使用NASA EPIC API获取地球卫星图像\n参考资料：\n- https://epic.gsfc.nasa.gov/about/api \n- https://api.nasa.gov/",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "NASA Earth Image",
+        "node_label": "NASA地球图像",
         "icon_class_name": "ion:earth-sharp",
         "node_style": {
             "backgroundColor": "#F99696"

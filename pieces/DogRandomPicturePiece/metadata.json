@@ -1,6 +1,6 @@
 {
     "name": "DogRandomPicturePiece",
-    "description": "This Piece uses the Dog API to get a random dog picture.\n- https://dog.ceo/dog-api/",
+    "description": "使用Dog API获取随机狗狗图片\n- https://dog.ceo/dog-api/",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "Dog Random Picture",
+        "node_label": "狗狗随机图片",
         "icon_class_name": "bxs:dog",
         "node_style": {
             "backgroundColor": "#F99696"

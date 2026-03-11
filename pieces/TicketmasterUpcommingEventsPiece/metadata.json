@@ -1,6 +1,6 @@
 {
     "name": "TicketmasterUpcommingEventsPiece",
-    "description": "This Piece uses the Ticketmaster API to get upcomming events based on a search options.\n -https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/",
+    "description": "使用Ticketmaster API根据搜索选项获取即将举行的活动\n- https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "Ticketmaster Upcomming Events",
+        "node_label": "Ticketmaster即将举行的活动",
         "icon_class_name": "uil:ticket",
         "node_style": {
             "backgroundColor": "#F99696"

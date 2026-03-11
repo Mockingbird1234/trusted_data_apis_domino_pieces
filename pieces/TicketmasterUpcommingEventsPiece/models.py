@@ -5,64 +5,69 @@ from datetime import date
 class InputModel(BaseModel):
     max_number_of_events: int = Field(
         default=10,
-        description='Maximum number of events to return.',
+        description='返回的最大活动数量',
         ge=1,
-        le=100
+        le=100,
+        json_schema_extra={"title": "最大活动数量"}
     )
     keyword: str = Field(
         default=None,
-        description='Keyword to search for.'
+        description='搜索关键词',
+        json_schema_extra={"title": "搜索关键词"}
     )
     end_date: date = Field(
         default=None,
-        description='End date for the search. Must be a future date.'
+        description='搜索结束日期。必须是未来日期',
+        json_schema_extra={"title": "搜索结束日期"}
     )
     city: str = Field(
         default=None,
-        description='City to search for.'
+        description='搜索城市',
+        json_schema_extra={"title": "搜索城市"}
     )
     country_code: str = Field(
         default=None,
-        description='Country code to search for. Must be a valid ISO 3166-1 alpha-2 code.',
+        description='搜索国家代码。必须是有效的ISO 3166-1 alpha-2代码',
         min_length=2,
-        max_length=2
+        max_length=2,
+        json_schema_extra={"title": "搜索国家代码"}
     )
 
 
 class EventObjectType(BaseModel):
     name: str = Field(
-        description='Name of the event type.'
+        description='活动名称'
     )
     event_date: date = Field(
-        description='Date of the event.'
+        description='活动日期'
     )
     event_location: str = Field(
-        description='Location of the event.'
+        description='活动地点'
     )
     classification: str = Field(
         default=None,
-        description='Classification of the event.'
+        description='活动分类'
     )
     url: str = Field(
         default=None,
-        description='URL of the event type.'
+        description='活动URL'
     )
     image_url: str = Field(
         default=None,
-        description='Image URL of the event type.'
+        description='活动图片URL'
     )
 
 
 class OutputModel(BaseModel):
     events: list[EventObjectType] = Field(
-        description='List of events.'
+        description='活动列表'
     )
     results_formatted: str = Field(
-        description='Text with formatted results.'
+        description='格式化的结果文本'
     )
 
 
 class SecretsModel(BaseModel):
     TICKETMASTER_API_KEY: str = Field(
-        description="API key for the Ticketmaster API."
+        description="Ticketmaster API密钥"
     )

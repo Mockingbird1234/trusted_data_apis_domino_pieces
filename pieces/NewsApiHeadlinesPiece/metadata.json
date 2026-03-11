@@ -1,6 +1,6 @@
 {
     "name": "NewsApiHeadlinesPiece",
-    "description": "This Piece uses the News API to retrieve the top headlines from a given source or country.\nReferences:\n- https://newsapi.org/\n- https://newsapi.org/docs/endpoints/top-headlines",
+    "description": "使用News API检索指定来源或国家的头条新闻\n参考资料：\n- https://newsapi.org/\n- https://newsapi.org/docs/endpoints/top-headlines",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "NewsAPI Headlines",
+        "node_label": "新闻API头条",
         "icon_class_name": "fluent:news-16-regular",
         "node_style": {
             "backgroundColor": "#F99696"

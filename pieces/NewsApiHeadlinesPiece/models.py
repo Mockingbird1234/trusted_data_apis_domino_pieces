@@ -89,41 +89,48 @@ class LanguageType(str, Enum):
 
 
 class InputModel(BaseModel):
-    query: str = Field(description="Query to search for.")
+    query: str = Field(
+        description="搜索查询关键词",
+        json_schema_extra={"title": "搜索查询关键词"}
+    )
     category: CategoryType = Field(
         default=CategoryType.general,
-        description="Category to filter by. Options are: `business`, `entertainment`, `general`, `health`, `science`, `sports`, `technology`."
+        description="分类过滤。选项有：`business`（商业）、`entertainment`（娱乐）、`general`（综合）、`health`（健康）、`science`（科学）、`sports`（体育）、`technology`（科技）",
+        json_schema_extra={"title": "分类过滤"}
     )
     country: CountryType = Field(
         default=CountryType.all,
-        description="Country to filter by. Options are: `all`, `ae`, `ar`, `at`, `au`, `be`, `bg`, `br`, `ca`, `ch`, `cn`, `co`, `cu`, `cz`, `de`, `eg`, `fr`, `gb`, `gr`, `hk`, `hu`, `id`, `ie`, `il`, `in`, `it`, `jp`, `kr`, `lt`, `lv`, `ma`, `mx`, `my`, `ng`, `nl`, `no`, `nz`, `ph`, `pl`, `pt`, `ro`, `rs`, `ru`, `sa`, `se`, `sg`, `si`, `sk`, `th`, `tr`, `tw`, `ua`, `us`, `ve`, `za`."
+        description="国家过滤。选项有：`all`（全部）、`ae`、`ar`、`at`、`au`、`be`、`bg`、`br`、`ca`、`ch`、`cn`、`co`、`cu`、`cz`、`de`、`eg`、`fr`、`gb`、`gr`、`hk`、`hu`、`id`、`ie`、`il`、`in`、`it`、`jp`、`kr`、`lt`、`lv`、`ma`、`mx`、`my`、`ng`、`nl`、`no`、`nz`、`ph`、`pl`、`pt`、`ro`、`rs`、`ru`、`sa`、`se`、`sg`、`si`、`sk`、`th`、`tr`、`tw`、`ua`、`us`、`ve`、`za`",
+        json_schema_extra={"title": "国家过滤"}
     )
     language: LanguageType = Field(
         default=LanguageType.en,
-        description="Language to filter by. Options are: `ar`, `de`, `en`, `es`, `fr`, `he`, `it`, `nl`, `no`, `pt`, `ru`, `sv`, `ud`, `zh`."
+        description="语言过滤。选项有：`ar`、`de`、`en`、`es`、`fr`、`he`、`it`、`nl`、`no`、`pt`、`ru`、`sv`、`ud`、`zh`",
+        json_schema_extra={"title": "语言过滤"}
     )
     number_of_results: int = Field(
         default=20,
         ge=1,
         le=100,
-        description="Number of results to return"
+        description="返回结果数量",
+        json_schema_extra={"title": "返回结果数量"}
     )
 
 
 class ArticleModel(BaseModel):
-    source: str = Field(description="Source of article.")
-    title: str = Field(description="Title of article.")
-    author: str = Field(description="Author of article.")
-    description: str = Field(description="Description of article.")
-    publishedAt: str = Field(description="Date article was published, in ISO format.")
-    url: str = Field(description="URL of article.")
-    url_to_image: str = Field(default="", description="Image associated with article.")
+    source: str = Field(description="文章来源")
+    title: str = Field(description="文章标题")
+    author: str = Field(description="文章作者")
+    description: str = Field(description="文章描述")
+    publishedAt: str = Field(description="文章发布日期（ISO格式）")
+    url: str = Field(description="文章URL")
+    url_to_image: str = Field(default="", description="文章相关图片")
 
 
 class OutputModel(BaseModel):
-    message: str = Field(description="Output message to log.")
-    articles: List[ArticleModel] = Field(description="List of articles.")
+    message: str = Field(description="输出日志消息")
+    articles: List[ArticleModel] = Field(description="文章列表")
 
 
 class SecretsModel(BaseModel):
-    NEWSAPI_API_KEY: str = Field(description="News API API Key.")
+    NEWSAPI_API_KEY: str = Field(description="News API密钥")

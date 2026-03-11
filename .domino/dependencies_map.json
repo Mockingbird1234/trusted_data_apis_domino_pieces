@@ -20,6 +20,6 @@
             "NEWSAPI_API_KEY",
             "ALPHA_VANTAGE_API_KEY"
         ],
-        "source_image": "ghcr.io/tauffer-consulting/data_apis_domino_pieces:0.2.3-group0"
+        "source_image": "ghcr.io/mockingbird1234/data_apis_domino_pieces:group0"
     }
 }

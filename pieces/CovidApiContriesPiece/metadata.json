@@ -1,6 +1,6 @@
 {
     "name": "CovidApiContriesPiece",
-    "description": "This piece get covid 19 data for all countries",
+    "description": "获取所有国家的新冠疫情数据",
     "dependency": {
         "requirements_file": "requirements.txt"
     },
@@ -15,7 +15,7 @@
         }
     },
     "style": {
-        "node_label": "Covid-19 Countries",
+        "node_label": "新冠疫情各国数据",
         "icon_class_name": "ion:earth-sharp",
         "node_style": {
             "backgroundColor": "#F99696"

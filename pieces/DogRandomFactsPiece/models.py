@@ -8,5 +8,5 @@ class InputModel(BaseModel):
 class OutputModel(BaseModel):
     dog_fact: str = Field(
         default="",
-        description='A random dog fact.'
+        description='随机狗狗趣闻'
     )

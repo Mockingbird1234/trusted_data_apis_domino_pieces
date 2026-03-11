@@ -1,7 +1,7 @@
 [repository]
-REGISTRY_NAME = "tauffer-consulting"
+REGISTRY_NAME = "mockingbird1234"
 
 REPOSITORY_NAME = "data_apis_domino_pieces"
-REPOSITORY_LABEL = "Data APIs Domino Pieces"
+REPOSITORY_LABEL = "数据API Domino组件"
 
-VERSION = "0.2.3"
+VERSION = "0.0.1"

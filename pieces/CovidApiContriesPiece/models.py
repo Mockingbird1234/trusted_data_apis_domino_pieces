@@ -3,7 +3,10 @@ from typing import List, Optional
 
 
 class InputModel(BaseModel):
-    countries: Optional[List[str]] = Field(default=None)  # This could be an enum but too many countries to list
+    countries: Optional[List[str]] = Field(
+        default=None,
+        json_schema_extra={"title": "国家列表"}
+    )  # This could be an enum but too many countries to list
 
 
 class OutputInnerModel(BaseModel):
