@@ -15,10 +15,10 @@
             "DogRandomFactsPiece"
         ],
         "secrets": [
-            "ALPHA_VANTAGE_API_KEY",
+            "TICKETMASTER_API_KEY",
             "NASA_API_KEY",
             "NEWSAPI_API_KEY",
-            "TICKETMASTER_API_KEY"
+            "ALPHA_VANTAGE_API_KEY"
         ],
         "source_image": "ghcr.io/mockingbird1234/trusted_data_data_apis_domino_pieces:development-group0"
     }
