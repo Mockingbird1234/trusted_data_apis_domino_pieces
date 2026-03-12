@@ -20,6 +20,6 @@
             "NEWSAPI_API_KEY",
             "TICKETMASTER_API_KEY"
         ],
-        "source_image": "ghcr.io/mockingbird1234/data_apis_domino_pieces:development-group0"
+        "source_image": "ghcr.io/mockingbird1234/trusted_data_data_apis_domino_pieces:development-group0"
     }
 }
