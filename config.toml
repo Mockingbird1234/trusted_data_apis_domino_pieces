@@ -2,6 +2,6 @@
 REGISTRY_NAME = "mockingbird1234"
 
 REPOSITORY_NAME = "trusted_data_data_apis_domino_pieces"
-REPOSITORY_LABEL = "数据API Domino组件"
+REPOSITORY_LABEL = "数据处理"
 
 VERSION = "0.0.1"
