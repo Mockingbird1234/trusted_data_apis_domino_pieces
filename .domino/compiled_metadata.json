@@ -1,4 +1,257 @@
 {
+    "TicketmasterUpcommingEventsPiece": {
+        "name": "TicketmasterUpcommingEventsPiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": "requirements.txt"
+        },
+        "tags": [],
+        "style": {
+            "node_label": "Ticketmaster\u5373\u5c06\u4e3e\u884c\u7684\u6d3b\u52a8",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#F99696"
+            },
+            "useIcon": true,
+            "icon_class_name": "uil:ticket",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u4f7f\u7528Ticketmaster API\u6839\u636e\u641c\u7d22\u9009\u9879\u83b7\u53d6\u5373\u5c06\u4e3e\u884c\u7684\u6d3b\u52a8\n- https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/",
+        "container_resources": {
+            "requests": {
+                "cpu": 100,
+                "memory": 128
+            },
+            "limits": {
+                "cpu": 500,
+                "memory": 512
+            }
+        },
+        "input_schema": {
+            "properties": {
+                "max_number_of_events": {
+                    "default": 10,
+                    "description": "\u8fd4\u56de\u7684\u6700\u5927\u6d3b\u52a8\u6570\u91cf",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "title": "\u6700\u5927\u6d3b\u52a8\u6570\u91cf",
+                    "type": "integer"
+                },
+                "keyword": {
+                    "default": null,
+                    "description": "\u641c\u7d22\u5173\u952e\u8bcd",
+                    "title": "\u641c\u7d22\u5173\u952e\u8bcd",
+                    "type": "string"
+                },
+                "end_date": {
+                    "default": null,
+                    "description": "\u641c\u7d22\u7ed3\u675f\u65e5\u671f\u3002\u5fc5\u987b\u662f\u672a\u6765\u65e5\u671f",
+                    "format": "date",
+                    "title": "\u641c\u7d22\u7ed3\u675f\u65e5\u671f",
+                    "type": "string"
+                },
+                "city": {
+                    "default": null,
+                    "description": "\u641c\u7d22\u57ce\u5e02",
+                    "title": "\u641c\u7d22\u57ce\u5e02",
+                    "type": "string"
+                },
+                "country_code": {
+                    "default": null,
+                    "description": "\u641c\u7d22\u56fd\u5bb6\u4ee3\u7801\u3002\u5fc5\u987b\u662f\u6709\u6548\u7684ISO 3166-1 alpha-2\u4ee3\u7801",
+                    "maxLength": 2,
+                    "minLength": 2,
+                    "title": "\u641c\u7d22\u56fd\u5bb6\u4ee3\u7801",
+                    "type": "string"
+                }
+            },
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "$defs": {
+                "EventObjectType": {
+                    "properties": {
+                        "name": {
+                            "description": "\u6d3b\u52a8\u540d\u79f0",
+                            "title": "Name",
+                            "type": "string"
+                        },
+                        "event_date": {
+                            "description": "\u6d3b\u52a8\u65e5\u671f",
+                            "format": "date",
+                            "title": "Event Date",
+                            "type": "string"
+                        },
+                        "event_location": {
+                            "description": "\u6d3b\u52a8\u5730\u70b9",
+                            "title": "Event Location",
+                            "type": "string"
+                        },
+                        "classification": {
+                            "default": null,
+                            "description": "\u6d3b\u52a8\u5206\u7c7b",
+                            "title": "Classification",
+                            "type": "string"
+                        },
+                        "url": {
+                            "default": null,
+                            "description": "\u6d3b\u52a8URL",
+                            "title": "Url",
+                            "type": "string"
+                        },
+                        "image_url": {
+                            "default": null,
+                            "description": "\u6d3b\u52a8\u56fe\u7247URL",
+                            "title": "Image Url",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "event_date",
+                        "event_location"
+                    ],
+                    "title": "EventObjectType",
+                    "type": "object"
+                }
+            },
+            "properties": {
+                "events": {
+                    "description": "\u6d3b\u52a8\u5217\u8868",
+                    "items": {
+                        "$ref": "#/$defs/EventObjectType"
+                    },
+                    "title": "Events",
+                    "type": "array"
+                },
+                "results_formatted": {
+                    "description": "\u683c\u5f0f\u5316\u7684\u7ed3\u679c\u6587\u672c",
+                    "title": "Results Formatted",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "events",
+                "results_formatted"
+            ],
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "properties": {
+                "TICKETMASTER_API_KEY": {
+                    "description": "Ticketmaster API\u5bc6\u94a5",
+                    "title": "Ticketmaster Api Key",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "TICKETMASTER_API_KEY"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/TicketmasterUpcommingEventsPiece"
+    },
+    "AlphaVantageDailyPiece": {
+        "name": "AlphaVantageDailyPiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": "requirements.txt"
+        },
+        "tags": [],
+        "style": {
+            "node_label": "AlphaVantage\u6bcf\u65e5\u80a1\u7968",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#F99696"
+            },
+            "useIcon": true,
+            "icon_class_name": "ant-design:stock-outlined",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u4f7f\u7528AlphaVantage API\u83b7\u53d6\u6bcf\u65e5\u80a1\u7968\u6570\u636e\n- https://www.alphavantage.co/",
+        "container_resources": {
+            "requests": {
+                "cpu": 100,
+                "memory": 128
+            },
+            "limits": {
+                "cpu": 500,
+                "memory": 512
+            }
+        },
+        "input_schema": {
+            "$defs": {
+                "OutputSizeTypes": {
+                    "enum": [
+                        "compact",
+                        "full"
+                    ],
+                    "title": "OutputSizeTypes",
+                    "type": "string"
+                }
+            },
+            "properties": {
+                "symbol": {
+                    "default": "AAPL",
+                    "description": "\u80a1\u7968\u4ee3\u7801",
+                    "title": "\u80a1\u7968\u4ee3\u7801",
+                    "type": "string"
+                },
+                "output_size": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/OutputSizeTypes"
+                        }
+                    ],
+                    "default": "compact",
+                    "description": "\u8f93\u51fa\u6570\u636e\u7684\u5927\u5c0f\u3002\u9009\u9879\u6709 `compact`\uff08100\u4e2a\u6570\u636e\u70b9\uff09\u548c full\uff08\u5b8c\u6574\u957f\u5ea6\u6570\u636e\uff09\u3002\u9ed8\u8ba4\u4e3a `compact`\u3002",
+                    "title": "\u8f93\u51fa\u6570\u636e\u5927\u5c0f"
+                },
+                "max_data_points": {
+                    "default": -1,
+                    "description": "\u8fd4\u56de\u7684\u6700\u5927\u6570\u636e\u70b9\u6570\u3002\u9ed8\u8ba4\u4e3a-1\uff0c\u8fd4\u56de\u6240\u6709\u6570\u636e\u70b9\u3002",
+                    "title": "\u6700\u5927\u6570\u636e\u70b9\u6570",
+                    "type": "integer"
+                }
+            },
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "properties": {
+                "data_file_path": {
+                    "default": "",
+                    "description": "\u6570\u636e\u6587\u4ef6\u8def\u5f84",
+                    "title": "Data File Path",
+                    "type": "string"
+                }
+            },
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "properties": {
+                "ALPHA_VANTAGE_API_KEY": {
+                    "description": "Alpha Vantage\u6570\u636eAPI\u7684\u5bc6\u94a5",
+                    "title": "Alpha Vantage Api Key",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "ALPHA_VANTAGE_API_KEY"
+            ],
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/AlphaVantageDailyPiece"
+    },
     "DogRandomPicturePiece": {
         "name": "DogRandomPicturePiece",
         "dependency": {
@@ -80,15 +333,15 @@
         "secrets_schema": null,
         "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/DogRandomPicturePiece"
     },
-    "NasaEarthImagePiece": {
-        "name": "NasaEarthImagePiece",
+    "CovidApiContriesPiece": {
+        "name": "CovidApiContriesPiece",
         "dependency": {
             "dockerfile": null,
             "requirements_file": "requirements.txt"
         },
         "tags": [],
         "style": {
-            "node_label": "NASA\u5730\u7403\u56fe\u50cf",
+            "node_label": "\u65b0\u51a0\u75ab\u60c5\u5404\u56fd\u6570\u636e",
             "node_type": "default",
             "node_style": {
                 "backgroundColor": "#F99696"
@@ -99,7 +352,7 @@
                 "cursor": "pointer"
             }
         },
-        "description": "\u4f7f\u7528NASA EPIC API\u83b7\u53d6\u5730\u7403\u536b\u661f\u56fe\u50cf\n\u53c2\u8003\u8d44\u6599\uff1a\n- https://epic.gsfc.nasa.gov/about/api \n- https://api.nasa.gov/",
+        "description": "\u83b7\u53d6\u6240\u6709\u56fd\u5bb6\u7684\u65b0\u51a0\u75ab\u60c5\u6570\u636e",
         "container_resources": {
             "requests": {
                 "cpu": 100,
@@ -111,72 +364,66 @@
             }
         },
         "input_schema": {
-            "$defs": {
-                "LocationTypes": {
-                    "enum": [
-                        "random",
-                        "America",
-                        "Atlantic Ocean",
-                        "Africa",
-                        "Asia",
-                        "Pacific Ocean"
-                    ],
-                    "title": "LocationTypes",
-                    "type": "string"
-                }
-            },
             "properties": {
-                "location": {
-                    "allOf": [
+                "countries": {
+                    "anyOf": [
                         {
-                            "$ref": "#/$defs/LocationTypes"
+                            "items": {
+                                "type": "string"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
                         }
                     ],
-                    "default": "random",
-                    "description": "\u68c0\u7d22\u4ee5\u6b64\u4f4d\u7f6e\u4e3a\u4e2d\u5fc3\u7684\u56fe\u50cf",
-                    "title": "\u4f4d\u7f6e"
+                    "default": null,
+                    "title": "\u56fd\u5bb6\u5217\u8868"
                 }
             },
             "title": "InputModel",
             "type": "object"
         },
         "output_schema": {
-            "properties": {
-                "image_url": {
-                    "default": null,
-                    "description": "\u56fe\u50cfURL",
-                    "title": "Image Url",
-                    "type": "string"
-                },
-                "image_base64_string": {
-                    "default": null,
-                    "description": "base64\u7f16\u7801\u7684\u56fe\u50cf\u5b57\u7b26\u4e32",
-                    "title": "Image Base64 String",
-                    "type": "string"
-                },
-                "image_file_path": {
-                    "default": null,
-                    "description": "\u56fe\u50cf\u6587\u4ef6\u8def\u5f84",
-                    "title": "Image File Path",
-                    "type": "string"
+            "$defs": {
+                "OutputInnerModel": {
+                    "properties": {
+                        "Country": {
+                            "items": {
+                                "type": "string"
+                            },
+                            "title": "Country",
+                            "type": "array"
+                        },
+                        "Cases per One Million": {
+                            "items": {
+                                "type": "number"
+                            },
+                            "title": "Cases Per One Million",
+                            "type": "array"
+                        }
+                    },
+                    "required": [
+                        "Country",
+                        "Cases per One Million"
+                    ],
+                    "title": "OutputInnerModel",
+                    "type": "object"
                 }
             },
+            "properties": {
+                "data": {
+                    "$ref": "#/$defs/OutputInnerModel"
+                }
+            },
+            "required": [
+                "data"
+            ],
             "title": "OutputModel",
             "type": "object"
         },
-        "secrets_schema": {
-            "properties": {
-                "NASA_API_KEY": {
-                    "default": "DEMO_KEY",
-                    "description": "NASA\u5730\u7403\u56fe\u50cfAPI\u7684\u5bc6\u94a5",
-                    "title": "Nasa Api Key",
-                    "type": "string"
-                }
-            },
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/NasaEarthImagePiece"
+        "secrets_schema": null,
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/CovidApiContriesPiece"
     },
     "NewsApiHeadlinesPiece": {
         "name": "NewsApiHeadlinesPiece",
@@ -447,163 +694,6 @@
         },
         "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/NewsApiHeadlinesPiece"
     },
-    "TicketmasterUpcommingEventsPiece": {
-        "name": "TicketmasterUpcommingEventsPiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": "requirements.txt"
-        },
-        "tags": [],
-        "style": {
-            "node_label": "Ticketmaster\u5373\u5c06\u4e3e\u884c\u7684\u6d3b\u52a8",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#F99696"
-            },
-            "useIcon": true,
-            "icon_class_name": "uil:ticket",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u4f7f\u7528Ticketmaster API\u6839\u636e\u641c\u7d22\u9009\u9879\u83b7\u53d6\u5373\u5c06\u4e3e\u884c\u7684\u6d3b\u52a8\n- https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/",
-        "container_resources": {
-            "requests": {
-                "cpu": 100,
-                "memory": 128
-            },
-            "limits": {
-                "cpu": 500,
-                "memory": 512
-            }
-        },
-        "input_schema": {
-            "properties": {
-                "max_number_of_events": {
-                    "default": 10,
-                    "description": "\u8fd4\u56de\u7684\u6700\u5927\u6d3b\u52a8\u6570\u91cf",
-                    "maximum": 100,
-                    "minimum": 1,
-                    "title": "\u6700\u5927\u6d3b\u52a8\u6570\u91cf",
-                    "type": "integer"
-                },
-                "keyword": {
-                    "default": null,
-                    "description": "\u641c\u7d22\u5173\u952e\u8bcd",
-                    "title": "\u641c\u7d22\u5173\u952e\u8bcd",
-                    "type": "string"
-                },
-                "end_date": {
-                    "default": null,
-                    "description": "\u641c\u7d22\u7ed3\u675f\u65e5\u671f\u3002\u5fc5\u987b\u662f\u672a\u6765\u65e5\u671f",
-                    "format": "date",
-                    "title": "\u641c\u7d22\u7ed3\u675f\u65e5\u671f",
-                    "type": "string"
-                },
-                "city": {
-                    "default": null,
-                    "description": "\u641c\u7d22\u57ce\u5e02",
-                    "title": "\u641c\u7d22\u57ce\u5e02",
-                    "type": "string"
-                },
-                "country_code": {
-                    "default": null,
-                    "description": "\u641c\u7d22\u56fd\u5bb6\u4ee3\u7801\u3002\u5fc5\u987b\u662f\u6709\u6548\u7684ISO 3166-1 alpha-2\u4ee3\u7801",
-                    "maxLength": 2,
-                    "minLength": 2,
-                    "title": "\u641c\u7d22\u56fd\u5bb6\u4ee3\u7801",
-                    "type": "string"
-                }
-            },
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "$defs": {
-                "EventObjectType": {
-                    "properties": {
-                        "name": {
-                            "description": "\u6d3b\u52a8\u540d\u79f0",
-                            "title": "Name",
-                            "type": "string"
-                        },
-                        "event_date": {
-                            "description": "\u6d3b\u52a8\u65e5\u671f",
-                            "format": "date",
-                            "title": "Event Date",
-                            "type": "string"
-                        },
-                        "event_location": {
-                            "description": "\u6d3b\u52a8\u5730\u70b9",
-                            "title": "Event Location",
-                            "type": "string"
-                        },
-                        "classification": {
-                            "default": null,
-                            "description": "\u6d3b\u52a8\u5206\u7c7b",
-                            "title": "Classification",
-                            "type": "string"
-                        },
-                        "url": {
-                            "default": null,
-                            "description": "\u6d3b\u52a8URL",
-                            "title": "Url",
-                            "type": "string"
-                        },
-                        "image_url": {
-                            "default": null,
-                            "description": "\u6d3b\u52a8\u56fe\u7247URL",
-                            "title": "Image Url",
-                            "type": "string"
-                        }
-                    },
-                    "required": [
-                        "name",
-                        "event_date",
-                        "event_location"
-                    ],
-                    "title": "EventObjectType",
-                    "type": "object"
-                }
-            },
-            "properties": {
-                "events": {
-                    "description": "\u6d3b\u52a8\u5217\u8868",
-                    "items": {
-                        "$ref": "#/$defs/EventObjectType"
-                    },
-                    "title": "Events",
-                    "type": "array"
-                },
-                "results_formatted": {
-                    "description": "\u683c\u5f0f\u5316\u7684\u7ed3\u679c\u6587\u672c",
-                    "title": "Results Formatted",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "events",
-                "results_formatted"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "properties": {
-                "TICKETMASTER_API_KEY": {
-                    "description": "Ticketmaster API\u5bc6\u94a5",
-                    "title": "Ticketmaster Api Key",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "TICKETMASTER_API_KEY"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/TicketmasterUpcommingEventsPiece"
-    },
     "NewsApiArticlesPiece": {
         "name": "NewsApiArticlesPiece",
         "dependency": {
@@ -818,194 +908,6 @@
         },
         "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/NewsApiArticlesPiece"
     },
-    "AlphaVantageDailyPiece": {
-        "name": "AlphaVantageDailyPiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": "requirements.txt"
-        },
-        "tags": [],
-        "style": {
-            "node_label": "AlphaVantage\u6bcf\u65e5\u80a1\u7968",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#F99696"
-            },
-            "useIcon": true,
-            "icon_class_name": "ant-design:stock-outlined",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u4f7f\u7528AlphaVantage API\u83b7\u53d6\u6bcf\u65e5\u80a1\u7968\u6570\u636e\n- https://www.alphavantage.co/",
-        "container_resources": {
-            "requests": {
-                "cpu": 100,
-                "memory": 128
-            },
-            "limits": {
-                "cpu": 500,
-                "memory": 512
-            }
-        },
-        "input_schema": {
-            "$defs": {
-                "OutputSizeTypes": {
-                    "enum": [
-                        "compact",
-                        "full"
-                    ],
-                    "title": "OutputSizeTypes",
-                    "type": "string"
-                }
-            },
-            "properties": {
-                "symbol": {
-                    "default": "AAPL",
-                    "description": "\u80a1\u7968\u4ee3\u7801",
-                    "title": "\u80a1\u7968\u4ee3\u7801",
-                    "type": "string"
-                },
-                "output_size": {
-                    "allOf": [
-                        {
-                            "$ref": "#/$defs/OutputSizeTypes"
-                        }
-                    ],
-                    "default": "compact",
-                    "description": "\u8f93\u51fa\u6570\u636e\u7684\u5927\u5c0f\u3002\u9009\u9879\u6709 `compact`\uff08100\u4e2a\u6570\u636e\u70b9\uff09\u548c full\uff08\u5b8c\u6574\u957f\u5ea6\u6570\u636e\uff09\u3002\u9ed8\u8ba4\u4e3a `compact`\u3002",
-                    "title": "\u8f93\u51fa\u6570\u636e\u5927\u5c0f"
-                },
-                "max_data_points": {
-                    "default": -1,
-                    "description": "\u8fd4\u56de\u7684\u6700\u5927\u6570\u636e\u70b9\u6570\u3002\u9ed8\u8ba4\u4e3a-1\uff0c\u8fd4\u56de\u6240\u6709\u6570\u636e\u70b9\u3002",
-                    "title": "\u6700\u5927\u6570\u636e\u70b9\u6570",
-                    "type": "integer"
-                }
-            },
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "properties": {
-                "data_file_path": {
-                    "default": "",
-                    "description": "\u6570\u636e\u6587\u4ef6\u8def\u5f84",
-                    "title": "Data File Path",
-                    "type": "string"
-                }
-            },
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": {
-            "properties": {
-                "ALPHA_VANTAGE_API_KEY": {
-                    "description": "Alpha Vantage\u6570\u636eAPI\u7684\u5bc6\u94a5",
-                    "title": "Alpha Vantage Api Key",
-                    "type": "string"
-                }
-            },
-            "required": [
-                "ALPHA_VANTAGE_API_KEY"
-            ],
-            "title": "SecretsModel",
-            "type": "object"
-        },
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/AlphaVantageDailyPiece"
-    },
-    "CovidApiContriesPiece": {
-        "name": "CovidApiContriesPiece",
-        "dependency": {
-            "dockerfile": null,
-            "requirements_file": "requirements.txt"
-        },
-        "tags": [],
-        "style": {
-            "node_label": "\u65b0\u51a0\u75ab\u60c5\u5404\u56fd\u6570\u636e",
-            "node_type": "default",
-            "node_style": {
-                "backgroundColor": "#F99696"
-            },
-            "useIcon": true,
-            "icon_class_name": "ion:earth-sharp",
-            "iconStyle": {
-                "cursor": "pointer"
-            }
-        },
-        "description": "\u83b7\u53d6\u6240\u6709\u56fd\u5bb6\u7684\u65b0\u51a0\u75ab\u60c5\u6570\u636e",
-        "container_resources": {
-            "requests": {
-                "cpu": 100,
-                "memory": 128
-            },
-            "limits": {
-                "cpu": 500,
-                "memory": 512
-            }
-        },
-        "input_schema": {
-            "properties": {
-                "countries": {
-                    "anyOf": [
-                        {
-                            "items": {
-                                "type": "string"
-                            },
-                            "type": "array"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "default": null,
-                    "title": "\u56fd\u5bb6\u5217\u8868"
-                }
-            },
-            "title": "InputModel",
-            "type": "object"
-        },
-        "output_schema": {
-            "$defs": {
-                "OutputInnerModel": {
-                    "properties": {
-                        "Country": {
-                            "items": {
-                                "type": "string"
-                            },
-                            "title": "Country",
-                            "type": "array"
-                        },
-                        "Cases per One Million": {
-                            "items": {
-                                "type": "number"
-                            },
-                            "title": "Cases Per One Million",
-                            "type": "array"
-                        }
-                    },
-                    "required": [
-                        "Country",
-                        "Cases per One Million"
-                    ],
-                    "title": "OutputInnerModel",
-                    "type": "object"
-                }
-            },
-            "properties": {
-                "data": {
-                    "$ref": "#/$defs/OutputInnerModel"
-                }
-            },
-            "required": [
-                "data"
-            ],
-            "title": "OutputModel",
-            "type": "object"
-        },
-        "secrets_schema": null,
-        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/CovidApiContriesPiece"
-    },
     "DogRandomFactsPiece": {
         "name": "DogRandomFactsPiece",
         "dependency": {
@@ -1055,5 +957,103 @@
         },
         "secrets_schema": null,
         "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/DogRandomFactsPiece"
+    },
+    "NasaEarthImagePiece": {
+        "name": "NasaEarthImagePiece",
+        "dependency": {
+            "dockerfile": null,
+            "requirements_file": "requirements.txt"
+        },
+        "tags": [],
+        "style": {
+            "node_label": "NASA\u5730\u7403\u56fe\u50cf",
+            "node_type": "default",
+            "node_style": {
+                "backgroundColor": "#F99696"
+            },
+            "useIcon": true,
+            "icon_class_name": "ion:earth-sharp",
+            "iconStyle": {
+                "cursor": "pointer"
+            }
+        },
+        "description": "\u4f7f\u7528NASA EPIC API\u83b7\u53d6\u5730\u7403\u536b\u661f\u56fe\u50cf\n\u53c2\u8003\u8d44\u6599\uff1a\n- https://epic.gsfc.nasa.gov/about/api \n- https://api.nasa.gov/",
+        "container_resources": {
+            "requests": {
+                "cpu": 100,
+                "memory": 128
+            },
+            "limits": {
+                "cpu": 500,
+                "memory": 512
+            }
+        },
+        "input_schema": {
+            "$defs": {
+                "LocationTypes": {
+                    "enum": [
+                        "random",
+                        "America",
+                        "Atlantic Ocean",
+                        "Africa",
+                        "Asia",
+                        "Pacific Ocean"
+                    ],
+                    "title": "LocationTypes",
+                    "type": "string"
+                }
+            },
+            "properties": {
+                "location": {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/LocationTypes"
+                        }
+                    ],
+                    "default": "random",
+                    "description": "\u68c0\u7d22\u4ee5\u6b64\u4f4d\u7f6e\u4e3a\u4e2d\u5fc3\u7684\u56fe\u50cf",
+                    "title": "\u4f4d\u7f6e"
+                }
+            },
+            "title": "InputModel",
+            "type": "object"
+        },
+        "output_schema": {
+            "properties": {
+                "image_url": {
+                    "default": null,
+                    "description": "\u56fe\u50cfURL",
+                    "title": "Image Url",
+                    "type": "string"
+                },
+                "image_base64_string": {
+                    "default": null,
+                    "description": "base64\u7f16\u7801\u7684\u56fe\u50cf\u5b57\u7b26\u4e32",
+                    "title": "Image Base64 String",
+                    "type": "string"
+                },
+                "image_file_path": {
+                    "default": null,
+                    "description": "\u56fe\u50cf\u6587\u4ef6\u8def\u5f84",
+                    "title": "Image File Path",
+                    "type": "string"
+                }
+            },
+            "title": "OutputModel",
+            "type": "object"
+        },
+        "secrets_schema": {
+            "properties": {
+                "NASA_API_KEY": {
+                    "default": "DEMO_KEY",
+                    "description": "NASA\u5730\u7403\u56fe\u50cfAPI\u7684\u5bc6\u94a5",
+                    "title": "Nasa Api Key",
+                    "type": "string"
+                }
+            },
+            "title": "SecretsModel",
+            "type": "object"
+        },
+        "source_url": "https://github.com/Mockingbird1234/trusted_data_apis_domino_pieces/tree/main/pieces/NasaEarthImagePiece"
     }
 }
